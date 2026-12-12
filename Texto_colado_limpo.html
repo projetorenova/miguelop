@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIGUEL // Arquivos do Outro Lado — Ordem Paranormal</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@400;600;700;900&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            gothic: ['"UnifrakturMaguntia"', 'serif'],
+            cinzel: ['"Cinzel Decorative"', '"Cinzel"', 'serif'],
+            serifBody: ['"Crimson Text"', 'serif'],
+            medieval: ['"MedievalSharp"', 'cursive'],
+            monoSecret: ['"Courier Prime"', 'monospace'],
+          },
+          colors: {
+            blood: {
+              950: '#0a0304',
+              900: '#160407',
+              800: '#2d060c',
+              700: '#4a0912',
+              600: '#750c1a',
+              500: '#a31124',
+              400: '#d91e36',
+            },
+            parchment: {
+              100: '#f3ead8',
+              200: '#e2d2b5',
+              300: '#c4ae88',
+              400: '#8c7754',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --accent-primary: #a31124;
+      --accent-glow: rgba(163, 17, 36, 0.55);
+      --accent-soft: rgba(163, 17, 36, 0.16);
+      --bg-void: #070203;
+      --bg-card: #110507;
+      --border-blood: rgba(163, 17, 36, 0.38);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-void);
+      color: #e8dfd5;
+      font-family: 'Crimson Text', serif;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(117, 12, 26, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 85% 40%, rgba(74, 9, 18, 0.18) 0%, transparent 45%),
+        linear-gradient(180deg, #060203 0%, #0d0305 50%, #050102 100%);
+    }
+
+    .noise-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #080203;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #590a15;
+      border-radius: 4px;
+      border: 1px solid #991325;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #991325;
+    }
+
+    .dark-glass {
+      background: rgba(13, 3, 5, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(163, 17, 36, 0.35);
+    }
+
+    .crimson-glow {
+      text-shadow: 0 0 18px rgba(217, 30, 54, 0.65), 0 0 38px rgba(117, 12, 26, 0.8);
+    }
+
+    .card-occult {
+      background: linear-gradient(160deg, rgba(24, 6, 9, 0.92) 0%, rgba(10, 3, 4, 0.97) 100%);
+      border: 1px solid var(--border-blood);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.85), inset 0 0 20px rgba(117, 12, 26, 0.12);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-occult:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.92), 0 0 25px var(--accent-glow);
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes pulseSigil {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.03); }
+    }
+    @keyframes shakeDice {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-14deg) scale(1.08); }
+      40% { transform: rotate(12deg) scale(1.12); }
+      60% { transform: rotate(-10deg) scale(1.08); }
+      80% { transform: rotate(8deg) scale(1.04); }
+    }
+
+    .animate-spin-slow {
+      animation: spinSlow 45s linear infinite;
+    }
+.animate-pulse-sigil {
+      animation: pulseSigil 5s ease-in-out infinite;
+    }
+    .dice-rolling {
+      animation: shakeDice 0.45s ease-in-out;
+    }
+
+    .classified-paper {
+      background:
+        radial-gradient(circle at top right, rgba(163, 17, 36, 0.08), transparent 40%),
+        linear-gradient(180deg, #1b1512 0%, #140f0d 100%);
+      border: 1px solid rgba(196, 174, 136, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+    }
+
+    .redacted {
+      background-color: #090304;
+      color: #090304;
+      padding: 0 6px;
+      border-radius: 2px;
+      user-select: none;
+      transition: all 0.3s ease;
+      cursor: help;
+      border-bottom: 1px dashed #750c1a;
+    }
+    .redacted:hover, .redacted.revealed {
+      background-color: rgba(163, 17, 36, 0.22);
+      color: #f3ead8;
+    }
+
+    .btn-blood {
+      background: linear-gradient(135deg, #590a15 0%, #991124 50%, #4a0710 100%);
+      border: 1px solid #d91e36;
+      box-shadow: 0 0 18px rgba(163, 17, 36, 0.4);
+      transition: all 0.25s ease;
+    }
+    .btn-blood:hover {
+      box-shadow: 0 0 28px rgba(217, 30, 54, 0.75);
+      transform: translateY(-1px);
+      filter: brightness(1.12);
+    }
+    .btn-blood:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blood-600 selection:text-white">
+  
+  <div class="noise-overlay"></div>
+
+  <div id="toast-container" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+  <header class="fixed top-0 left-0 right-0 z-40 dark-glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#inicio" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-full border border-blood-500/70 bg-blood-950 flex items-center justify-center shadow-[0_0_15px_rgba(163,17,36,0.5)] group-hover:scale-105 transition-transform">
+            <svg class="w-7 h-7 text-blood-400" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="32" cy="32" r="27" />
+              <polygon points="32,7 54,46 10,46" />
+              <polygon points="32,57 54,18 10,18" stroke-opacity="0.65" />
+              <circle cx="32" cy="32" r="7" fill="rgba(217,30,54,0.25)" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-gothic text-2xl sm:text-3xl tracking-wider text-parchment-100 group-hover:text-blood-400 transition-colors">
+              Site do Miguel, rs
+            </span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-7 font-cinzel text-xs tracking-[0.18em] uppercase">
+          <a href="#galeria" class="text-parchment-200 hover:text-blood-400 transition-colors py-2">Artes do Miguel</a>
+          <a href="#elementos" class="text-parchment-200 hover:text-blood-400 transition-colors py-2">O Outro Lado</a>
+          <a href="#dados" class="text-parchment-200 hover:text-blood-400 transition-colors py-2">Dados Rituais</a>
+          <a href="#arquivos" class="text-parchment-200 hover:text-blood-400 transition-colors py-2">Dossiês</a>
+        </nav>
+
+        <button id="mobile-menu-btn" aria-label="Abrir Menu" class="md:hidden p-2.5 rounded-lg border border-blood-600/50 bg-blood-950/80 text-parchment-100 hover:border-blood-400">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-[#0a0204]/95 border-b border-blood-600/40 px-4 pt-3 pb-6 space-y-3 font-cinzel text-sm uppercase tracking-widest">
+      <a href="#galeria" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-blood-900/50 text-parchment-100">Artes do Miguel</a>
+      <a href="#elementos" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-blood-900/50 text-parchment-100">Elementos do Outro Lado</a>
+      <a href="#dados" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-blood-900/50 text-parchment-100">Dados Paranormais</a>
+      <a href="#arquivos" class="mobile-link block py-2.5 px-3 rounded-lg hover:bg-blood-900/50 text-parchment-100">Arquivos Confidenciais</a>
+    </div>
+  </header>
+
+  <section id="inicio" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    
+    <canvas id="paranormal-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-25">
+      <svg class="w-[520px] h-[520px] sm:w-[680px] sm:h-[680px] text-blood-500 animate-spin-slow" viewBox="0 0 400 400" fill="none" stroke="currentColor">
+        <circle cx="200" cy="200" r="190" stroke-width="1.2" stroke-dasharray="8 6" />
+        <circle cx="200" cy="200" r="165" stroke-width="2" />
+        <polygon points="200,20 356,290 44,290" stroke-width="1.5" />
+        <polygon points="200,380 356,110 44,110" stroke-width="1.5" />
+        <circle cx="200" cy="200" r="95" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path d="M200 10 L200 390 M10 200 L390 200" stroke-width="0.8" stroke-opacity="0.5" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+
+      <h1 class="font-gothic text-5xl sm:text-7xl md:text-8xl text-parchment-100 crimson-glow leading-tight tracking-wide mb-4">
+        Site pro Miguel
+      </h1>
+
+      <h2 class="font-cinzel text-lg sm:text-2xl md:text-3xl text-blood-400 tracking-[0.2em] uppercase font-bold mb-6">
+        Não sabia como fazer, me inspirei em Ordem Paranormal
+      </h2>
+
+      <p class="max-w-2xl mx-auto text-lg sm:text-xl text-parchment-200/90 leading-relaxed mb-10 font-serifBody italic">
+        Não tinha absoluta ideia doque colocar ou fazer aqui AKAKKAKAK, o legal é relembrar dessas coisinhas aqui q eu n fazia, vai vendo ai
+      </p>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#galeria" class="btn-blood w-full sm:w-auto px-8 py-4 rounded-xl font-cinzel text-sm font-bold uppercase tracking-[0.2em] text-parchment-100 flex items-center justify-center gap-3">
+          <span>Explorar Artes do Miguel</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+        <a href="#dados" class="w-full sm:w-auto px-8 py-4 rounded-xl font-cinzel text-sm font-bold uppercase tracking-[0.2em] text-parchment-200 border border-blood-500/60 bg-blood-950/70 hover:bg-blood-900/60 hover:border-blood-400 transition-all">
+          Invocar Dados Rituais
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria" class="relative py-24 border-t border-blood-800/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="font-monoSecret text-xs uppercase tracking-[0.3em] text-blood-400">Acervo Visual &amp; Ilustrações</span>
+        <h2 class="font-gothic text-4xl sm:text-6xl text-parchment-100 mt-2 mb-4 crimson-glow">
+          Galeria do Miguel
+        </h2>
+        <p class="text-parchment-300 text-lg">
+          As coisa ai pra bota as coisa
+        </p>
+      </div>
+
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+        <div id="gallery-filters" class="flex flex-wrap items-center justify-center gap-2.5">
+          <button data-filter="todos" class="filter-btn active px-4 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest border border-blood-500 bg-blood-700/60 text-white transition-all cursor-pointer">
+            Todas as Obras
+          </button>
+          <button data-filter="personagens" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest border border-blood-800/70 bg-blood-950/70 text-parchment-200 hover:border-blood-500 transition-all cursor-pointer">
+            Personagens &amp; Agentes
+          </button>
+          <button data-filter="criaturas" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest border border-blood-800/70 bg-blood-950/70 text-parchment-200 hover:border-blood-500 transition-all cursor-pointer">
+            Criaturas &amp; Relíquias
+          </button>
+          <button data-filter="rituais" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest border border-blood-800/70 bg-blood-950/70 text-parchment-200 hover:border-blood-500 transition-all cursor-pointer">
+            Símbolos &amp; Rituais
+          </button>
+          <button data-filter="cenas" class="filter-btn px-4 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest border border-blood-800/70 bg-blood-950/70 text-parchment-200 hover:border-blood-500 transition-all cursor-pointer">
+            Cenas &amp; Campanhas
+          </button>
+        </div>
+
+        <button onclick="openAddArtModal()" class="btn-blood px-5 py-2.5 rounded-lg font-cinzel text-xs uppercase tracking-widest text-parchment-100 font-bold flex items-center gap-2 cursor-pointer">
+          <span>+ Inserir Nova Arte do Miguel</span>
+        </button>
+      </div>
+
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="elementos" class="relative py-24 border-t border-blood-800/40 bg-black/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="font-monoSecret text-xs uppercase tracking-[0.3em] text-blood-400">As Cinco Entidades</span>
+        <h2 class="font-gothic text-4xl sm:text-6xl text-parchment-100 mt-2 mb-4 crimson-glow">
+          Os Elementos do Outro Lado
+        </h2>
+        <p class="text-parchment-300 text-lg">
+          Selecione um elemento abaixo para sintonizar a frequência do grimório e revelar seus dogmas, rituais e opressões sobre a realidade.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 mb-10">
+        <button onclick="selectElement('sangue')" id="btn-el-sangue" class="element-tab p-4 rounded-xl border border-red-600 bg-red-950/60 text-center transition-all cursor-pointer shadow-[0_0_20px_rgba(220,38,38,0.35)]">
+          <div class="text-2xl mb-1">🩸</div>
+          <div class="font-cinzel font-bold text-sm uppercase tracking-widest text-red-400">Sangue</div>
+          <div class="font-monoSecret text-[10px] text-parchment-300 mt-0.5">Sentimento &amp; Dor</div>
+        </button>
+
+        <button onclick="selectElement('morte')" id="btn-el-morte" class="element-tab p-4 rounded-xl border border-zinc-700 bg-zinc-950/60 text-center transition-all cursor-pointer hover:border-zinc-400">
+          <div class="text-2xl mb-1">⏳</div>
+          <div class="font-cinzel font-bold text-sm uppercase tracking-widest text-zinc-300">Morte</div>
+          <div class="font-monoSecret text-[10px] text-parchment-300 mt-0.5">Tempo &amp; Entropia</div>
+        </button>
+
+        <button onclick="selectElement('conhecimento')" id="btn-el-conhecimento" class="element-tab p-4 rounded-xl border border-amber-700/60 bg-amber-950/30 text-center transition-all cursor-pointer hover:border-amber-400">
+          <div class="text-2xl mb-1">👁️</div>
+          <div class="font-cinzel font-bold text-sm uppercase tracking-widest text-amber-400">Conhecimento</div>
+          <div class="font-monoSecret text-[10px] text-parchment-300 mt-0.5">Razão &amp; Sigilos</div>
+        </button>
+
+        <button onclick="selectElement('energia')" id="btn-el-energia" class="element-tab p-4 rounded-xl border border-purple-700/60 bg-purple-950/30 text-center transition-all cursor-pointer hover:border-purple-400">
+          <div class="text-2xl mb-1">⚡</div>
+          <div class="font-cinzel font-bold text-sm uppercase tracking-widest text-purple-400">Energia</div>
+          <div class="font-monoSecret text-[10px] text-parchment-300 mt-0.5">Caos &amp; Transformação</div>
+        </button>
+
+        <button onclick="selectElement('medo')" id="btn-el-medo" class="element-tab col-span-2 sm:col-span-1 p-4 rounded-xl border border-slate-500/50 bg-slate-900/50 text-center transition-all cursor-pointer hover:border-white">
+          <div class="text-2xl mb-1">🕯️</div>
+          <div class="font-cinzel font-bold text-sm uppercase tracking-widest text-slate-200">Medo</div>
+          <div class="font-monoSecret text-[10px] text-parchment-300 mt-0.5">O Impossível</div>
+        </button>
+      </div>
+
+      <div id="element-display" class="card-occult rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-4 flex flex-col items-center justify-center">
+          <div id="element-sigil-container" class="w-48 h-48 sm:w-56 sm:h-56 rounded-full border-2 border-red-600/70 bg-red-950/40 flex items-center justify-center shadow-[0_0_40px_rgba(220,38,38,0.35)] animate-pulse-sigil">
+            
+          </div>
+          <span id="element-oppressor" class="mt-4 font-monoSecret text-xs uppercase tracking-widest px-3 py-1 rounded-full bg-blood-900/70 border border-blood-600/50 text-parchment-200">
+            Oprime: Conhecimento
+          </span>
+        </div>
+
+        <div class="lg:col-span-8 space-y-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-blood-800/60 pb-4">
+            <div>
+              <span id="element-subtitle" class="font-monoSecret text-xs uppercase tracking-[0.25em] text-red-400">Entidade da Carne e da Obsessão</span>
+              <h3 id="element-title" class="font-gothic text-4xl sm:text-5xl text-parchment-100 mt-1">Sangue</h3>
+            </div>
+            <span id="element-relic" class="font-cinzel text-xs uppercase tracking-widest px-3 py-1.5 rounded-lg border border-red-500/40 bg-red-950/60 text-red-300">
+              Relíquia: O Trono / O Diabo
+            </span>
+          </div>
+
+          <p id="element-quote" class="font-serifBody italic text-xl text-parchment-100 border-l-2 border-red-500 pl-4">
+            "O Sangue é a entidade do sentimento. Ele busca a intensidade: a dor, a obsessão, a paixão, a fome e o ódio que devoram a razão."
+          </p>
+
+          <p id="element-lore" class="text-parchment-300 text-lg leading-relaxed">
+            Tudo começa pelo Sangue. O Sangue é o fluxo que banha a eternidade do Outro Lado. Suas manifestações são viscerais, orgânicas e brutais, deformando corpos e despertando instintos primitivos nos marcados que ousam invocar seus rituais.
+          </p>
+
+          <div>
+            <h4 class="font-cinzel text-xs uppercase tracking-[0.2em] text-parchment-200 mb-3">Rituais &amp; Manifestações Conhecidas:</h4>
+            <div id="element-rituals" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dados" class="relative py-24 border-t border-blood-800/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="font-gothic text-4xl sm:text-6xl text-parchment-100 mt-2 mb-4 crimson-glow">
+          Oráculo dos Dados Rituais
+        </h2>
+        <p class="text-parchment-300 text-lg">
+            No ultimo bagulho, eu tinha copiado as coisas do proprio ordem, agr é um coiso pra rodar dados
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <div class="lg:col-span-7 card-occult rounded-2xl p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+              <div>
+                <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-300 mb-1">Quantidade de Dados</label>
+                <div class="flex items-center gap-2">
+                  <button onclick="changeDiceCount(-1)" class="w-9 h-9 rounded-lg border border-blood-600 bg-blood-950 text-parchment-100 font-bold hover:bg-blood-800 cursor-pointer">-</button>
+                  <span id="dice-count-display" class="w-10 text-center font-cinzel text-xl font-bold text-blood-400">1</span>
+                  <button onclick="changeDiceCount(1)" class="w-9 h-9 rounded-lg border border-blood-600 bg-blood-950 text-parchment-100 font-bold hover:bg-blood-800 cursor-pointer">+</button>
+                </div>
+              </div>
+
+              <div>
+                <label for="dice-modifier" class="block font-cinzel text-xs uppercase tracking-widest text-parchment-300 mb-1">Bônus de Perícia (+)</label>
+                <input id="dice-modifier" type="number" value="5" min="-20" max="50" class="w-24 px-3 py-1.5 rounded-lg bg-blood-950 border border-blood-600 text-parchment-100 font-monoSecret text-center focus:outline-none focus:border-blood-400" />
+              </div>
+
+              <div>
+                <label for="roll-mode" class="block font-cinzel text-xs uppercase tracking-widest text-parchment-300 mb-1">Modo (Ordem RPG)</label>
+                <select id="roll-mode" class="px-3 py-2 rounded-lg bg-blood-950 border border-blood-600 text-parchment-100 font-monoSecret text-xs focus:outline-none focus:border-blood-400">
+                  <option value="highest">Maior Dado (Padrão d20)</option>
+                  <option value="sum">Soma dos Dados (Dano)</option>
+                  <option value="lowest">Menor Dado (Desvantagem)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-3 mb-8">
+              <button onclick="rollParanormalDice(20)" class="dice-btn group p-3 rounded-xl border border-blood-500/70 bg-blood-900/50 hover:bg-blood-700/70 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-black text-parchment-100 group-hover:text-white">d20</div>
+                <div class="font-monoSecret text-[10px] text-blood-300">Teste</div>
+              </button>
+              <button onclick="rollParanormalDice(12)" class="dice-btn group p-3 rounded-xl border border-blood-700/60 bg-blood-950/80 hover:border-blood-400 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-bold text-parchment-200">d12</div>
+                <div class="font-monoSecret text-[10px] text-parchment-400">Brutal</div>
+              </button>
+              <button onclick="rollParanormalDice(10)" class="dice-btn group p-3 rounded-xl border border-blood-700/60 bg-blood-950/80 hover:border-blood-400 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-bold text-parchment-200">d10</div>
+                <div class="font-monoSecret text-[10px] text-parchment-400">Oculto</div>
+              </button>
+              <button onclick="rollParanormalDice(8)" class="dice-btn group p-3 rounded-xl border border-blood-700/60 bg-blood-950/80 hover:border-blood-400 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-bold text-parchment-200">d8</div>
+                <div class="font-monoSecret text-[10px] text-parchment-400">Ritual</div>
+              </button>
+              <button onclick="rollParanormalDice(6)" class="dice-btn group p-3 rounded-xl border border-blood-700/60 bg-blood-950/80 hover:border-blood-400 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-bold text-parchment-200">d6</div>
+                <div class="font-monoSecret text-[10px] text-parchment-400">Dano</div>
+              </button>
+              <button onclick="rollParanormalDice(4)" class="dice-btn group p-3 rounded-xl border border-blood-700/60 bg-blood-950/80 hover:border-blood-400 transition-all text-center cursor-pointer">
+                <div class="font-cinzel text-lg font-bold text-parchment-200">d4</div>
+                <div class="font-monoSecret text-[10px] text-parchment-400">Sanidade</div>
+              </button>
+            </div>
+          </div>
+
+          <div id="dice-result-box" class="relative rounded-2xl border border-blood-600/60 bg-[#080203] p-6 text-center overflow-hidden">
+            <div class="font-monoSecret text-xs uppercase tracking-[0.25em] text-parchment-400 mb-2" id="dice-formula-label">
+              Aguardando Invocação...
+            </div>
+            <div id="dice-main-number" class="font-cinzel text-6xl sm:text-7xl font-black text-blood-400 crimson-glow my-2">
+              20
+            </div>
+            <div id="dice-status-badge" class="inline-block px-3 py-1 rounded-full font-monoSecret text-xs uppercase tracking-widest bg-blood-950 border border-blood-700/50 text-parchment-200">
+              Escolha um dado acima para rolar
+            </div>
+            <div id="dice-individual-rolls" class="mt-3 font-monoSecret text-xs text-parchment-400">
+              —
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 card-occult rounded-2xl p-6 flex flex-col">
+          <div class="flex items-center justify-between border-b border-blood-800/60 pb-3 mb-4">
+            <h3 class="font-cinzel text-sm uppercase tracking-widest text-parchment-100 font-bold">
+              Registros do Outro Lado
+            </h3>
+            <button onclick="clearRollHistory()" class="font-monoSecret text-xs text-blood-400 hover:text-blood-300 underline cursor-pointer">
+              Limpar
+            </button>
+          </div>
+          <div id="roll-history-list" class="space-y-2.5 overflow-y-auto max-h-[340px] pr-1 font-monoSecret text-xs">
+            <div class="p-3 rounded-lg bg-blood-950/50 border border-blood-900/60 text-parchment-400 italic">
+              Nenhuma rolagem registrada nesta sessão...
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="arquivos" class="relative py-24 border-t border-blood-800/40 bg-black/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="font-monoSecret text-xs uppercase tracking-[0.3em] text-blood-400">Acesso Restrito // Agente Miguel</span>
+        <h2 class="font-gothic text-4xl sm:text-6xl text-parchment-100 mt-2 mb-4 crimson-glow">
+          Dossiês da Ordo Realitas
+        </h2>
+        <p class="text-parchment-300 text-lg">
+          Aqui eu pedi ajuda pro chat e ele disse p eu fazer isso aqui AKAKAKAKAK, nem sei se é alguma coisa
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <article class="classified-paper rounded-xl p-6 font-monoSecret text-sm relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-parchment-400/20 pb-3 mb-4">
+            <span class="text-xs text-blood-400 font-bold tracking-widest">ARQUIVO #0413-M</span>
+            <span class="px-2 py-0.5 border border-red-600/70 text-red-500 text-[10px] font-bold uppercase rotate-[-3deg]">ULTRA SECRETO</span>
+          </div>
+          <h3 class="font-cinzel text-lg font-bold text-parchment-100 mb-3">
+            O Perfil do Artista: Miguel
+          </h3>
+          <p class="text-parchment-300 text-xs leading-relaxed mb-4">
+            <strong class="text-parchment-100">STATUS:</strong> Marcado // Ativo<br />
+            <strong class="text-parchment-100">AFINIDADE:</strong> <span class="redacted" onclick="this.classList.toggle('revealed')">SANGUE &amp; MEDO</span><br />
+            <strong class="text-parchment-100">RELATÓRIO:</strong> O indivíduo conhecido como Miguel demonstra capacidade incomum de transcrever visões do Outro Lado em ilustrações sombrias. Suas obras funcionam como âncoras visuais capazes de estabilizar ou romper a Membrana.
+          </p>
+          <div class="pt-3 border-t border-parchment-400/20 flex items-center justify-between text-[11px] text-parchment-400">
+            <span>ASS: Veríssimo</span>
+            <span>NEX: 65%</span>
+          </div>
+        </article>
+
+        <article class="classified-paper rounded-xl p-6 font-monoSecret text-sm relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-parchment-400/20 pb-3 mb-4">
+            <span class="text-xs text-blood-400 font-bold tracking-widest">CASO #0089-SB</span>
+            <span class="px-2 py-0.5 border border-amber-500/70 text-amber-400 text-[10px] font-bold uppercase rotate-[2deg]">ALERTA CRÍTICO</span>
+          </div>
+          <h3 class="font-cinzel text-lg font-bold text-parchment-100 mb-3">
+            Incidente: Santo Berço &amp; A Espiral
+          </h3>
+          <p class="text-parchment-300 text-xs leading-relaxed mb-4">
+            <strong class="text-parchment-100">LOCAL:</strong> <span class="redacted" onclick="this.classList.toggle('revealed')">Carpazinha, RS</span><br />
+            <strong class="text-parchment-100">ELEMENTO:</strong> Morte (Lodo Preto)<br />
+            <strong class="text-parchment-100">RELATÓRIO:</strong> Registros visuais desenhados por Miguel confirmam que a espiral hipnótica distorce a percepção temporal dos agentes. Jamais encare o símbolo por mais de <span class="redacted" onclick="this.classList.toggle('revealed')">13 segundos</span>.
+          </p>
+          <div class="pt-3 border-t border-parchment-400/20 flex items-center justify-between text-[11px] text-parchment-400">
+            <span>DEP: Ocultismo</span>
+            <span>RISCO: Extremo</span>
+          </div>
+        </article>
+
+        <article class="classified-paper rounded-xl p-6 font-monoSecret text-sm relative overflow-hidden">
+          <div class="flex items-center justify-between border-b border-parchment-400/20 pb-3 mb-4">
+            <span class="text-xs text-blood-400 font-bold tracking-widest">RELIQUIA #0001-TR</span>
+            <span class="px-2 py-0.5 border border-red-600/70 text-red-500 text-[10px] font-bold uppercase rotate-[-2deg]">CONTENÇÃO</span>
+          </div>
+          <h3 class="font-cinzel text-lg font-bold text-parchment-100 mb-3">
+            O Trono &amp; O Pacto Carmesim
+          </h3>
+          <p class="text-parchment-300 text-xs leading-relaxed mb-4">
+            <strong class="text-parchment-100">PORTADOR:</strong> <span class="redacted" onclick="this.classList.toggle('revealed')">O Diabo (Relíquia de Sangue)</span><br />
+            <strong class="text-parchment-100">PROTOCOLO:</strong> Desconhecimento Total<br />
+            <strong class="text-parchment-100">RELATÓRIO:</strong> Qualquer pacto selado em sangue exige um preço proporcional ao desejo. As ilustrações de Miguel revelam a silhueta do trono em chamas escarlates.
+          </p>
+          <div class="pt-3 border-t border-parchment-400/20 flex items-center justify-between text-[11px] text-parchment-400">
+            <span>NÍVEL: Ômega</span>
+            <span>STATUS: Ativo</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-blood-800/60 bg-[#050102] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-left">
+        <span class="font-gothic text-3xl text-parchment-100 crimson-glow">Site do Miguel</span>
+        <p class="font-monoSecret text-xs text-parchment-400 mt-1">
+          Galeria de Artes inspirada em <span class="text-blood-400">Ordem Paranormal</span> (Cellbit).
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6 font-cinzel text-xs uppercase tracking-widest text-parchment-300">
+        <a href="#inicio" class="hover:text-blood-400 transition-colors">Topo</a>
+        <a href="#galeria" class="hover:text-blood-400 transition-colors">Artes</a>
+        <a href="#elementos" class="hover:text-blood-400 transition-colors">Elementos</a>
+        <a href="#dados" class="hover:text-blood-400 transition-colors">Dados</a>
+      </div>
+
+      <div class="font-monoSecret text-[11px] text-parchment-400 text-center md:text-right">
+        "Saber tudo é perder tudo."<br />
+        <span class="text-blood-500">Feito especialmente para Miguel // 2026</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="art-detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="card-occult max-w-4xl w-full rounded-2xl overflow-hidden border border-blood-500/70 relative max-h-[92vh] flex flex-col md:flex-row">
+      <button onclick="closeArtModal()" aria-label="Fechar" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-black/80 border border-blood-500 text-parchment-100 hover:bg-blood-700 flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <div id="modal-art-visual" class="md:w-3/5 bg-[#070203] flex items-center justify-center min-h-[280px] sm:min-h-[400px] border-b md:border-b-0 md:border-r border-blood-800/60 overflow-hidden relative">
+        
+      </div>
+
+      <div class="md:w-2/5 p-6 sm:p-7 flex flex-col justify-between overflow-y-auto">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="modal-art-category" class="px-2.5 py-0.5 rounded-full font-monoSecret text-[10px] uppercase tracking-widest bg-blood-900/80 border border-blood-500/50 text-blood-300">
+              Personagem
+            </span>
+            <span id="modal-art-element" class="px-2.5 py-0.5 rounded-full font-monoSecret text-[10px] uppercase tracking-widest bg-black/70 border border-parchment-400/30 text-parchment-200">
+              Sangue
+            </span>
+          </div>
+
+          <h3 id="modal-art-title" class="font-gothic text-3xl sm:text-4xl text-parchment-100 crimson-glow mb-3">
+            Título da Arte
+          </h3>
+
+          <p id="modal-art-desc" class="text-parchment-200 text-base leading-relaxed mb-5">
+            Descrição detalhada da ilustração criada por Miguel.
+          </p>
+
+          <div class="p-3.5 rounded-xl bg-black/60 border border-blood-800/50 font-monoSecret text-xs space-y-1.5 text-parchment-300">
+            <div><strong class="text-blood-400">ARTISTA:</strong> Miguel</div>
+            <div><strong class="text-blood-400">TÉCNICA:</strong> <span id="modal-art-tech">Arte Digital / Sombras</span></div>
+            <div><strong class="text-blood-400">NÍVEL DE MEDO:</strong> <span id="modal-art-nex">Alto</span></div>
+          </div>
+        </div>
+
+        <div class="mt-6 pt-4 border-t border-blood-800/50 flex items-center justify-between gap-3">
+          <button id="modal-delete-btn" class="px-3 py-2 rounded-lg border border-red-800/70 text-red-400 hover:bg-red-950 font-monoSecret text-xs cursor-pointer">
+            Remover Obra
+          </button>
+          <button onclick="closeArtModal()" class="btn-blood px-5 py-2 rounded-lg font-cinzel text-xs uppercase tracking-widest text-parchment-100 font-bold cursor-pointer">
+            Fechar Arquivo
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="add-art-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+    <div class="card-occult max-w-lg w-full rounded-2xl p-6 sm:p-8 border border-blood-500/80 relative">
+      <button onclick="closeAddArtModal()" aria-label="Fechar" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-blood-950 border border-blood-600 text-parchment-100 hover:bg-blood-800 flex items-center justify-center cursor-pointer">
+        ✕
+      </button>
+
+      <span class="font-monoSecret text-[11px] uppercase tracking-[0.25em] text-blood-400">Catalogar Obra</span>
+      <h3 class="font-gothic text-3xl text-parchment-100 mt-1 mb-5 crimson-glow">
+        Adicionar Arte do Miguel
+      </h3>
+
+      <form id="add-art-form" class="space-y-4 font-serifBody">
+        <div>
+          <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-200 mb-1">Título da Ilustração *</label>
+          <input type="text" id="new-art-title" required placeholder="Ex: O Carniçal da Esfinge" class="w-full px-3.5 py-2.5 rounded-lg bg-[#080203] border border-blood-700 text-parchment-100 focus:outline-none focus:border-blood-400" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-200 mb-1">Categoria</label>
+            <select id="new-art-category" class="w-full px-3 py-2.5 rounded-lg bg-[#080203] border border-blood-700 text-parchment-100 focus:outline-none focus:border-blood-400">
+              <option value="personagens">Personagens &amp; Agentes</option>
+              <option value="criaturas">Criaturas &amp; Relíquias</option>
+              <option value="rituais">Símbolos &amp; Rituais</option>
+              <option value="cenas">Cenas &amp; Campanhas</option>
+            </select>
+          </div>
+          <div>
+            <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-200 mb-1">Elemento Dominante</label>
+            <select id="new-art-element" class="w-full px-3 py-2.5 rounded-lg bg-[#080203] border border-blood-700 text-parchment-100 focus:outline-none focus:border-blood-400">
+              <option value="Sangue">Sangue</option>
+              <option value="Morte">Morte</option>
+              <option value="Conhecimento">Conhecimento</option>
+              <option value="Energia">Energia</option>
+              <option value="Medo">Medo</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-200 mb-1">URL da Imagem ou Arquivo Local</label>
+          <input type="url" id="new-art-url" placeholder="https://... (deixe vazio para gerar arte ritualística)" class="w-full px-3.5 py-2.5 rounded-lg bg-[#080203] border border-blood-700 text-parchment-100 text-sm focus:outline-none focus:border-blood-400" />
+          <div class="mt-2">
+            <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-blood-700/70 bg-blood-950/70 text-xs font-monoSecret text-parchment-200 hover:border-blood-400 cursor-pointer">
+              <span>📁 Ou escolher arquivo do computador</span>
+              <input type="file" id="new-art-file" accept="image/*" class="hidden" />
+            </label>
+            <span id="file-selected-name" class="ml-2 font-monoSecret text-[11px] text-blood-400"></span>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-cinzel text-xs uppercase tracking-widest text-parchment-200 mb-1">Descrição / História da Arte *</label>
+          <textarea id="new-art-desc" rows="3" required placeholder="Conte a história por trás desse desenho do Miguel..." class="w-full px-3.5 py-2 rounded-lg bg-[#080203] border border-blood-700 text-parchment-100 focus:outline-none focus:border-blood-400"></textarea>
+        </div>
+
+        <button type="submit" class="w-full btn-blood py-3 rounded-xl font-cinzel text-xs uppercase tracking-[0.2em] font-bold text-parchment-100 cursor-pointer">
+          Selar Obra no Grimório
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    function showToast(message, type = 'blood') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const borderClass = type === 'critical' ? 'border-amber-400 bg-red-950/95' : 'border-blood-500 bg-[#140407]/95';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border ${borderClass} text-parchment-100 font-monoSecret text-xs shadow-2xl flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<span class="text-blood-400 text-base">✦</span><span>${message}</span>`;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3400);
+    }
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+    const canvas = document.getElementById('paranormal-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.offsetWidth;
+      canvas.height = canvas.parentElement.offsetHeight;
+    }
+
+    class BloodEmber {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * canvas.width;
+        this.y = canvas.height + Math.random() * 100;
+        this.size = Math.random() * 2.8 + 0.8;
+        this.speedY = -(Math.random() * 0.9 + 0.25);
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.alpha = Math.random() * 0.65 + 0.2;
+        this.isGold = Math.random() > 0.88;
+      }
+      update() {
+        this.y += this.speedY;
+        this.x += this.speedX + Math.sin(this.y * 0.015) * 0.25;
+        if (this.y < -20) this.reset();
+      }
+      draw() {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.isGold
+          ? `rgba(226, 178, 92, ${this.alpha})`
+          : `rgba(217, 30, 54, ${this.alpha})`;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.isGold ? '#e2b25c' : '#d91e36';
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function initParticles() {
+      resizeCanvas();
+      particles = [];
+      const count = Math.min(75, Math.floor(canvas.width / 16));
+      for (let i = 0; i < count; i++) {
+        const p = new BloodEmber();
+        p.y = Math.random() * canvas.height;
+        particles.push(p);
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', initParticles);
+    const builtInArtSVGs = {
+      agent: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <defs>
+            <radialGradient id="bgAgent" cx="50%" cy="38%" r="65%">
+              <stop offset="0%" stop-color="#6b0a17"/>
+              <stop offset="60%" stop-color="#1e0408"/>
+              <stop offset="100%" stop-color="#070102"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#bgAgent)"/>
+          
+          <circle cx="200" cy="115" r="78" fill="#991124" opacity="0.35"/>
+          <circle cx="200" cy="115" r="64" fill="none" stroke="#d91e36" stroke-width="1.5" stroke-dasharray="6 4"/>
+          
+          <path d="M115 320 C120 235, 155 215, 200 215 C245 215, 280 235, 285 320 Z" fill="#0c0305" stroke="#750c1a" stroke-width="2"/>
+          <path d="M168 218 L200 265 L232 218" fill="none" stroke="#d91e36" stroke-width="2.5"/>
+          
+          <path d="M160 155 Q200 88 240 155 Q232 208 200 214 Q168 208 160 155 Z" fill="#120406" stroke="#a31124" stroke-width="2"/>
+          
+          <ellipse cx="185" cy="158" rx="7" ry="3.5" fill="#ff2a4b"/>
+          <ellipse cx="215" cy="158" rx="7" ry="3.5" fill="#ff2a4b"/>
+          
+          <path d="M200 124 L200 144 M192 134 L208 134" stroke="#f3ead8" stroke-width="1.8"/>
+          
+          <circle cx="95" cy="80" r="2.5" fill="#d91e36"/>
+          <circle cx="310" cy="95" r="3" fill="#e2b25c"/>
+          <circle cx="290" cy="210" r="2" fill="#d91e36"/>
+        </svg>`,
+      creature: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <defs>
+            <radialGradient id="bgCreature" cx="50%" cy="50%" r="70%">
+              <stop offset="0%" stop-color="#4a0610"/>
+              <stop offset="100%" stop-color="#050102"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#bgCreature)"/>
+          
+          <path d="M40 320 Q110 210 160 190 T200 120" fill="none" stroke="#8f0d1e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M360 320 Q290 210 240 190 T200 120" fill="none" stroke="#8f0d1e" stroke-width="8" stroke-linecap="round"/>
+          <path d="M90 320 Q140 250 185 215" fill="none" stroke="#d91e36" stroke-width="4"/>
+          <path d="M310 320 Q260 250 215 215" fill="none" stroke="#d91e36" stroke-width="4"/>
+          
+          <path d="M155 125 C120 85, 115 45, 145 30 C138 65, 155 95, 178 112" fill="#d91e36"/>
+          <path d="M245 125 C280 85, 285 45, 255 30 C262 65, 245 95, 222 112" fill="#d91e36"/>
+          <polygon points="200,95 245,155 225,215 175,215 155,155" fill="#160306" stroke="#ff2a4b" stroke-width="2.5"/>
+          
+          <path d="M175 182 Q200 205 225 182" fill="none" stroke="#f3ead8" stroke-width="2.5"/>
+          <path d="M183 185 L186 195 L191 187 L196 197 L202 187 L208 197 L213 187 L217 195" fill="none" stroke="#f3ead8" stroke-width="1.6"/>
+          
+          <circle cx="182" cy="152" r="6" fill="#ff2a4b"/>
+          <circle cx="218" cy="152" r="6" fill="#ff2a4b"/>
+          <circle cx="200" cy="136" r="4.5" fill="#f3ead8"/>
+        </svg>`,
+      ritual: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <rect width="400" height="320" fill="#080203"/>
+          <circle cx="200" cy="160" r="125" fill="none" stroke="#750c1a" stroke-width="2"/>
+          <circle cx="200" cy="160" r="112" fill="none" stroke="#d91e36" stroke-width="1.5" stroke-dasharray="10 5"/>
+          <polygon points="200,45 300,218 100,218" fill="rgba(163,17,36,0.12)" stroke="#d91e36" stroke-width="2.5"/>
+          <polygon points="200,275 300,102 100,102" fill="none" stroke="#e2b25c" stroke-width="1.8" stroke-opacity="0.85"/>
+          <circle cx="200" cy="160" r="42" fill="#140306" stroke="#ff2a4b" stroke-width="2"/>
+          
+          <path d="M168 160 Q200 132 232 160 Q200 188 168 160 Z" fill="#2d060c" stroke="#f3ead8" stroke-width="2"/>
+          <circle cx="200" cy="160" r="10" fill="#ff2a4b"/>
+          <circle cx="200" cy="160" r="4" fill="#080203"/>
+        </svg>`,
+      scene: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <defs>
+            <linearGradient id="skyScene" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2b050b"/>
+              <stop offset="65%" stop-color="#0d0204"/>
+              <stop offset="100%" stop-color="#040101"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#skyScene)"/>
+          
+          <polygon points="200,35 165,115 235,115" fill="#120406" stroke="#8f0d1e" stroke-width="1.5"/>
+          <rect x="165" y="115" width="70" height="145" fill="#0d0305" stroke="#590a15" stroke-width="1.5"/>
+          <polygon points="120,90 95,145 145,145" fill="#120406" stroke="#750c1a" stroke-width="1.2"/>
+          <rect x="95" y="145" width="70" height="115" fill="#0a0204"/>
+          <polygon points="280,90 255,145 305,145" fill="#120406" stroke="#750c1a" stroke-width="1.2"/>
+          <rect x="235" y="145" width="70" height="115" fill="#0a0204"/>
+          
+          <path d="M192 155 Q200 140 208 155 L208 185 L192 185 Z" fill="#ff2a4b"/>
+          <rect x="118" y="170" width="14" height="24" rx="7" fill="#a31124"/>
+          <rect x="268" y="170" width="14" height="24" rx="7" fill="#a31124"/>
+          
+          <rect x="0" y="260" width="400" height="60" fill="#050102"/>
+          <ellipse cx="200" cy="262" rx="195" ry="14" fill="rgba(163,17,36,0.22)"/>
+        </svg>`,
+      death: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <rect width="400" height="320" fill="#09090b"/>
+          
+          <path d="M200 160 m0 0 a10 10 0 0 1 10 10 a22 22 0 0 1 -22 22 a36 36 0 0 1 -36 -36 a52 52 0 0 1 52 -52 a70 70 0 0 1 70 70 a90 90 0 0 1 -90 90 a112 112 0 0 1 -112 -112" fill="none" stroke="#d4d4d8" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="200" cy="160" r="6" fill="#fafafa"/>
+          <circle cx="200" cy="160" r="132" fill="none" stroke="#52525b" stroke-width="1" stroke-dasharray="4 6"/>
+        </svg>`,
+      knowledge: `
+        <svg viewBox="0 0 400 320" class="w-full h-full object-cover">
+          <rect width="400" height="320" fill="#120c04"/>
+          <circle cx="200" cy="160" r="115" fill="none" stroke="#f59e0b" stroke-width="2"/>
+          <rect x="122" y="82" width="156" height="156" fill="none" stroke="#fbbf24" stroke-width="1.5" transform="rotate(45 200 160)"/>
+          <path d="M135 160 Q200 105 265 160 Q200 215 135 160 Z" fill="#291a05" stroke="#fcd34d" stroke-width="2.5"/>
+          <circle cx="200" cy="160" r="18" fill="#f59e0b"/>
+          <circle cx="200" cy="160" r="7" fill="#0a0601"/>
+        </svg>`
+    };
+
+    const defaultArtworks = [
+      {
+        id: 1,
+        title: 'O Marcado do Véu Escarlate',
+        category: 'personagens',
+        element: 'Sangue',
+        technique: 'Ilustração Digital & Sombras Góticas',
+        nex: '65% NEX',
+        svgKey: 'agent',
+        imageUrl: '',
+        description: 'Retrato sombrio de um agente da Ordo Realitas após transcender pela primeira vez. Os olhos irradiam a fúria do Sangue enquanto a cicatriz ritualística pulsa diante da Lua Vermelha.'
+      },
+      {
+        id: 2,
+        title: 'Manifestação do Trono Carmesim',
+        category: 'criaturas',
+        element: 'Sangue',
+        technique: 'Conceito de Criatura // Alto Contraste',
+        nex: '99% NEX',
+        svgKey: 'creature',
+        imageUrl: '',
+        description: 'Estudo visual de Miguel sobre a entidade máxima do Sangue. Chifres retorcidos, veias vivas e um sorriso abissal que personifica a dor e a obsessão eterna.'
+      },
+      {
+        id: 3,
+        title: 'Selo de Transcendência Oculta',
+        category: 'rituais',
+        element: 'Medo',
+        technique: 'Geometria Esotérica & Ouro Antigo',
+        nex: '50% NEX',
+        svgKey: 'ritual',
+        imageUrl: '',
+        description: 'Diagrama ritualístico traçado com sangue e cinzas para abrir a mente ao Outro Lado. No centro, o olho que tudo testemunha quando a Membrana se torna translúcida.'
+      },
+      {
+        id: 4,
+        title: 'A Catedral da Membrana Rota',
+        category: 'cenas',
+        element: 'Sangue',
+        technique: 'Cenário Narrativo // Atmosfera Dark',
+        nex: '70% NEX',
+        svgKey: 'scene',
+        imageUrl: '',
+        description: 'Cena de campanha ilustrada por Miguel: uma catedral abandonada sob névoa vermelha onde ocultistas realizam o ritual de invocação final.'
+      },
+      {
+        id: 5,
+        title: 'A Espiral de Santo Berço',
+        category: 'rituais',
+        element: 'Morte',
+        technique: 'Nanquim Digital & Cinzas Temporais',
+        nex: '80% NEX',
+        svgKey: 'death',
+        imageUrl: '',
+        description: 'Representação hipnótica da espiral temporal. Cada volta consome memórias, juventude e esperança daqueles que se perdem na névoa negra.'
+      },
+      {
+        id: 6,
+        title: 'O Olhar da Magistrada',
+        category: 'personagens',
+        element: 'Conhecimento',
+        technique: 'Sigilos Dourados sobre Obsidiana',
+        nex: '95% NEX',
+        svgKey: 'knowledge',
+        imageUrl: '',
+        description: 'Homenagem artística ao equilíbrio absoluto do Conhecimento. Sigilos dourados orbitam o olhar onisciente que mantém as regras da realidade intactas.'
+      }
+    ];
+
+    let artworks = JSON.parse(localStorage.getItem('miguel_ordem_artworks')) || defaultArtworks;
+    let currentFilter = 'todos';
+
+    function saveArtworks() {
+      try {
+        localStorage.setItem('miguel_ordem_artworks', JSON.stringify(artworks));
+      } catch (e) {
+        console.warn('Armazenamento local cheio, mantendo na sessão atual.');
+      }
+      document.getElementById('art-counter').textContent = String(artworks.length).padStart(2, '0');
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        personagens: 'Personagem',
+        criaturas: 'Criatura',
+        rituais: 'Ritual / Selo',
+        cenas: 'Cena de Campanha'
+      };
+      return map[cat] || 'Obra';
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      const filtered = currentFilter === 'todos'
+        ? artworks
+        : artworks.filter(a => a.category === currentFilter);
+
+      document.getElementById('art-counter').textContent = String(artworks.length).padStart(2, '0');
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-16 card-occult rounded-2xl">
+            <p class="font-cinzel text-lg text-parchment-200 mb-3">Nenhuma obra encontrada nesta categoria.</p>
+            <button onclick="openAddArtModal()" class="btn-blood px-5 py-2.5 rounded-lg font-cinzel text-xs uppercase tracking-widest text-white cursor-pointer">
+              + Adicionar Primeira Obra Aqui
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(art => {
+        const visualMarkup = art.imageUrl
+          ? `<img src="${art.imageUrl}" alt="${art.title}" onerror="this.onerror=null;this.src='https://placehold.co/600x450/1a0408/e2d2b5?text=Arte+do+Miguel';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+          : `<div class="w-full h-full group-hover:scale-105 transition-transform duration-500">${builtInArtSVGs[art.svgKey] || builtInArtSVGs.ritual}</div>`;
+
+        return `
+          <div onclick="openArtModal(${art.id})" class="card-occult rounded-2xl overflow-hidden group cursor-pointer flex flex-col">
+            <div class="relative h-64 bg-[#070203] overflow-hidden border-b border-blood-800/50">
+              ${visualMarkup}
+              <div class="absolute inset-0 bg-gradient-to-t from-[#0d0305] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-black/80 border border-blood-600/60 font-monoSecret text-[10px] uppercase tracking-widest text-blood-300">
+                ${getCategoryLabel(art.category)}
+              </span>
+              <span class="absolute top-3 right-3 px-2.5 py-1 rounded-md bg-blood-950/90 border border-parchment-400/30 font-monoSecret text-[10px] uppercase tracking-widest text-parchment-200">
+                ${art.element}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-cinzel text-xl font-bold text-parchment-100 group-hover:text-blood-400 transition-colors mb-2">
+                  ${art.title}
+                </h3>
+                <p class="text-parchment-300 text-base line-clamp-2 leading-relaxed">
+                  ${art.description}
+                </p>
+              </div>
+
+              <div class="mt-5 pt-3 border-t border-blood-900/70 flex items-center justify-between font-monoSecret text-[11px] text-parchment-400">
+                <span>Por Miguel</span>
+                <span class="text-blood-400 group-hover:translate-x-1 transition-transform">Inspecionar Obra →</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('active', 'border-blood-500', 'bg-blood-700/60', 'text-white');
+          b.classList.add('border-blood-800/70', 'bg-blood-950/70', 'text-parchment-200');
+        });
+        btn.classList.add('active', 'border-blood-500', 'bg-blood-700/60', 'text-white');
+        btn.classList.remove('border-blood-800/70', 'bg-blood-950/70', 'text-parchment-200');
+
+        currentFilter = btn.dataset.filter;
+        renderGallery();
+      });
+    });
+    function openArtModal(id) {
+      const art = artworks.find(a => a.id === id);
+      if (!art) return;
+
+      const modal = document.getElementById('art-detail-modal');
+      const visualContainer = document.getElementById('modal-art-visual');
+
+      visualContainer.innerHTML = art.imageUrl
+        ? `<img src="${art.imageUrl}" alt="${art.title}" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1a0408/e2d2b5?text=Arte+do+Miguel';" class="w-full h-full max-h-[75vh] object-contain" />`
+        : `<div class="w-full h-full min-h-[320px]">${builtInArtSVGs[art.svgKey] || builtInArtSVGs.ritual}</div>`;
+
+      document.getElementById('modal-art-category').textContent = getCategoryLabel(art.category);
+      document.getElementById('modal-art-element').textContent = art.element;
+      document.getElementById('modal-art-title').textContent = art.title;
+      document.getElementById('modal-art-desc').textContent = art.description;
+      document.getElementById('modal-art-tech').textContent = art.technique || 'Ilustração Autoral';
+      document.getElementById('modal-art-nex').textContent = art.nex || '65% NEX';
+
+      const deleteBtn = document.getElementById('modal-delete-btn');
+      deleteBtn.onclick = () => {
+        artworks = artworks.filter(item => item.id !== id);
+        saveArtworks();
+        renderGallery();
+        closeArtModal();
+        showToast('Obra removida do arquivo do grimório.');
+      };
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeArtModal() {
+      const modal = document.getElementById('art-detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    let uploadedBase64 = '';
+    const fileInput = document.getElementById('new-art-file');
+    fileInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      document.getElementById('file-selected-name').textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        uploadedBase64 = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function openAddArtModal() {
+      uploadedBase64 = '';
+      document.getElementById('file-selected-name').textContent = '';
+      document.getElementById('add-art-form').reset();
+      const modal = document.getElementById('add-art-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAddArtModal() {
+      const modal = document.getElementById('add-art-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('add-art-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('new-art-title').value.trim();
+      const category = document.getElementById('new-art-category').value;
+      const element = document.getElementById('new-art-element').value;
+      const urlInput = document.getElementById('new-art-url').value.trim();
+      const description = document.getElementById('new-art-desc').value.trim();
+
+      const svgFallbackMap = {
+        Sangue: 'creature',
+        Morte: 'death',
+        Conhecimento: 'knowledge',
+        Energia: 'ritual',
+        Medo: 'agent'
+      };
+
+      const newArt = {
+        id: Date.now(),
+        title,
+        category,
+        element,
+        technique: 'Acervo Personalizado do Miguel',
+        nex: '75% NEX',
+        svgKey: svgFallbackMap[element] || 'ritual',
+        imageUrl: uploadedBase64 || urlInput || '',
+        description
+      };
+
+      artworks.unshift(newArt);
+      saveArtworks();
+      renderGallery();
+      closeAddArtModal();
+      showToast(`"${title}" foi selada na galeria do Miguel!`);
+    });
+    const elementsData = {
+      sangue: {
+        title: 'Sangue',
+        subtitle: 'Entidade da Carne, Dor e Obsessão',
+        oppressor: 'Oprime: Conhecimento',
+        relic: 'Relíquia: O Trono // O Diabo',
+        colorHex: '#ef4444',
+        borderClass: 'border-red-600/70',
+        bgClass: 'bg-red-950/40',
+        quote: '"O Sangue é a entidade do sentimento. Ele busca a intensidade: a dor, a obsessão, a paixão, a fome e o ódio que devoram a razão."',
+        lore: 'Tudo começa pelo Sangue. O Sangue é o fluxo que banha a eternidade do Outro Lado. Suas manifestações são viscerais, brutais e orgânicas, transformando emoções extremas em poder físico devastador.',
+        rituals: [
+          { name: 'Decadência', circle: '1º Círculo', desc: 'Acelera a necrose e o sofrimento físico ao toque.' },
+          { name: 'Ódio Incontrolável', circle: '1º Círculo', desc: 'Desperta fúria bestial e força sobre-humana.' },
+          { name: 'Forma Monstruosa', circle: '3º Círculo', desc: 'Deforma o corpo do conjurador em uma besta de carne.' }
+        ],
+        sigil: `<svg class="w-32 h-32 text-red-500" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="50" cy="50" r="42"/>
+          <path d="M50 14 C68 42, 74 56, 50 84 C26 56, 32 42, 50 14 Z" fill="rgba(239,68,68,0.25)"/>
+          <path d="M25 50 L75 50 M50 25 L50 75" stroke-width="1.5"/>
+        </svg>`
+      },
+      morte: {
+        title: 'Morte',
+        subtitle: 'Entidade do Tempo, Espiral e Entropia',
+        oppressor: 'Oprime: Sangue',
+        relic: 'Relíquia: O Relógio // O Deus da Morte',
+        colorHex: '#d4d4d8',
+        borderClass: 'border-zinc-400/70',
+        bgClass: 'bg-zinc-900/60',
+        quote: '"Tudo tem um começo e um fim, e o Tempo leva todas as coisas. A Morte é paciente, inevitável e devora toda energia vital."',
+        lore: 'A Morte distorce a percepção cronológica e consome o potencial temporal de tudo ao redor. Suas manifestações deixam rastros de lodo preto, cinzas frias e espirais hipnóticas.',
+        rituals: [
+          { name: 'Cicatrização', circle: '1º Círculo', desc: 'Acelera o tempo em ferimentos, cobrando anos de vida.' },
+          { name: 'Velocidade Mortal', circle: '2º Círculo', desc: 'Distorce o fluxo temporal ao redor de um aliado.' },
+          { name: 'Fim Inevitável', circle: '4º Círculo', desc: 'Cria um vórtice de entropia que desintegra a matéria.' }
+        ],
+        sigil: `<svg class="w-32 h-32 text-zinc-200" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="50" cy="50" r="42"/>
+          <path d="M50 50 m0 0 a5 5 0 0 1 5 5 a11 11 0 0 1 -11 11 a18 18 0 0 1 -18 -18 a26 26 0 0 1 26 -26 a34 34 0 0 1 34 34" stroke-linecap="round"/>
+        </svg>`
+      },
+      conhecimento: {
+        title: 'Conhecimento',
+        subtitle: 'Entidade da Razão, Sigilos e Equilíbrio',
+        oppressor: 'Oprime: Energia',
+        relic: 'Relíquia: A Máscara // A Magistrada',
+        colorHex: '#fbbf24',
+        borderClass: 'border-amber-400/70',
+        bgClass: 'bg-amber-950/35',
+        quote: '"Saber tudo é perder tudo. A razão e a lógica são as correntes douradas que tentam conter o caos absoluto do Outro Lado."',
+        lore: 'O Conhecimento busca compreender, catalogar e controlar a realidade. Seus rituais manifestam sigilos dourados flutuantes, sussurros telepáticos e reescrita da própria existência.',
+        rituals: [
+          { name: 'Compreensão Paranormal', circle: '1º Círculo', desc: 'Decifra línguas mortas e mensagens ocultas.' },
+          { name: 'Invadir Mente', circle: '2º Círculo', desc: 'Penetra os pensamentos e memórias de um alvo.' },
+          { name: 'Inexistir', circle: '4º Círculo', desc: 'Apaga completamente o alvo da memória da realidade.' }
+        ],
+        sigil: `<svg class="w-32 h-32 text-amber-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="50,10 90,50 50,90 10,50"/>
+          <path d="M22 50 Q50 26 78 50 Q50 74 22 50 Z" fill="rgba(251,191,36,0.2)"/>
+          <circle cx="50" cy="50" r="8" fill="currentColor"/>
+        </svg>`
+      },
+      energia: {
+        title: 'Energia',
+        subtitle: 'Entidade do Caos, Fogo e Transformação',
+        oppressor: 'Oprime: Morte',
+        relic: 'Relíquia: A Relíquia // O Anfitrião',
+        colorHex: '#c084fc',
+        borderClass: 'border-purple-400/70',
+        bgClass: 'bg-purple-950/40',
+        quote: '"O caos é inevitável! Tudo que existe pode ser transformado, queimado, eletrocutado ou distorcido em pura imprevisibilidade."',
+        lore: 'A Energia é a força caótica da natureza: chamas espectrais, relâmpagos roxos, tecnologia corrompida e jogos mortais onde as regras mudam a cada segundo.',
+        rituals: [
+          { name: 'Eletrocussão', circle: '1º Círculo', desc: 'Dispara arcos voltaicos caóticos contra inimigos.' },
+          { name: 'Tela de Ruído', circle: '2º Círculo', desc: 'Cria uma barreira de estática que absorve impacto.' },
+          { name: 'Deflagração de Energia', circle: '4º Círculo', desc: 'Explosão cataclísmica de plasma e caos puro.' }
+        ],
+        sigil: `<svg class="w-32 h-32 text-purple-400" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.5">
+          <circle cx="50" cy="50" r="42" stroke-dasharray="6 4"/>
+          <polygon points="54,14 28,54 48,54 44,86 72,44 52,44" fill="rgba(192,132,252,0.25)"/>
+        </svg>`
+      },
+      medo: {
+        title: 'Medo',
+        subtitle: 'O Elemento Infinito e Impossível',
+        oppressor: 'Transcende as Regras da Realidade',
+        relic: 'Relíquia: Desconhecida // Os Marcados',
+        colorHex: '#f8fafc',
+        borderClass: 'border-slate-300/70',
+        bgClass: 'bg-slate-900/60',
+        quote: '"O Medo é infinito. Ele é a própria fenda pela qual todas as outras entidades atravessam para assombrar a humanidade."',
+        lore: 'O Medo é o elemento mais misterioso do universo de Cellbit. Apenas os Marcados — seres livres das correntes do destino — conseguem conjurar rituais de Medo sem serem consumidos instantaneamente.',
+        rituals: [
+          { name: 'Cinerária', circle: '1º Círculo', desc: 'Invoca névoa densa que potencializa todos os rituais.' },
+          { name: 'Dissipar Ritual', circle: '3º Círculo', desc: 'Desfaz manifestações paranormais na área.' },
+          { name: 'Lâmina do Medo', circle: '4º Círculo', desc: 'Manifesta uma lâmina impossível que fere a existência.' }
+        ],
+        sigil: `<svg class="w-32 h-32 text-slate-100" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="50" cy="50" r="42"/>
+          <polygon points="50,12 83,70 17,70"/>
+          <polygon points="50,88 83,30 17,30"/>
+          <circle cx="50" cy="50" r="10" fill="rgba(255,255,255,0.2)"/>
+        </svg>`
+      }
+    };
+
+    function selectElement(key) {
+      const data = elementsData[key];
+      if (!data) return;
+
+      document.getElementById('element-title').textContent = data.title;
+      document.getElementById('element-subtitle').textContent = data.subtitle;
+      document.getElementById('element-subtitle').style.color = data.colorHex;
+      document.getElementById('element-oppressor').textContent = data.oppressor;
+      document.getElementById('element-relic').textContent = data.relic;
+      document.getElementById('element-quote').textContent = data.quote;
+      document.getElementById('element-quote').style.borderColor = data.colorHex;
+      document.getElementById('element-lore').textContent = data.lore;
+
+      const sigilBox = document.getElementById('element-sigil-container');
+      sigilBox.className = `w-48 h-48 sm:w-56 sm:h-56 rounded-full border-2 ${data.borderClass} ${data.bgClass} flex items-center justify-center animate-pulse-sigil transition-all`;
+      sigilBox.innerHTML = data.sigil;
+
+      const ritualsContainer = document.getElementById('element-rituals');
+      ritualsContainer.innerHTML = data.rituals.map(r => `
+        <div class="p-3.5 rounded-xl bg-black/60 border border-blood-800/50">
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-cinzel text-xs font-bold text-parchment-100">${r.name}</span>
+            <span class="font-monoSecret text-[10px] text-blood-400">${r.circle}</span>
+          </div>
+          <p class="text-xs text-parchment-300 leading-snug">${r.desc}</p>
+        </div>
+      `).join('');
+
+      showToast(`Sintonizado com o elemento: ${data.title}`);
+    }
+    let diceCount = 1;
+    const rollHistory = [];
+
+    function changeDiceCount(delta) {
+      diceCount = Math.min(10, Math.max(1, diceCount + delta));
+      document.getElementById('dice-count-display').textContent = diceCount;
+    }
+
+    function rollParanormalDice(sides) {
+      const modifier = parseInt(document.getElementById('dice-modifier').value, 10) || 0;
+      const mode = document.getElementById('roll-mode').value;
+      const resultBox = document.getElementById('dice-result-box');
+      const mainNumber = document.getElementById('dice-main-number');
+      const statusBadge = document.getElementById('dice-status-badge');
+      const formulaLabel = document.getElementById('dice-formula-label');
+      const individualEl = document.getElementById('dice-individual-rolls');
+      mainNumber.classList.remove('dice-rolling');
+      void mainNumber.offsetWidth;
+      mainNumber.classList.add('dice-rolling');
+
+      const rolls = [];
+      for (let i = 0; i < diceCount; i++) {
+        rolls.push(Math.floor(Math.random() * sides) + 1);
+      }
+
+      let chosenBase = 0;
+      let modeText = '';
+
+      if (mode === 'sum') {
+        chosenBase = rolls.reduce((acc, v) => acc + v, 0);
+        modeText = 'Soma';
+      } else if (mode === 'lowest') {
+        chosenBase = Math.min(...rolls);
+        modeText = 'Menor';
+      } else {
+        chosenBase = Math.max(...rolls);
+        modeText = 'Maior';
+      }
+
+      const total = chosenBase + modifier;
+      const modStr = modifier >= 0 ? `+ ${modifier}` : `- ${Math.abs(modifier)}`;
+
+      formulaLabel.textContent = `${diceCount}d${sides} (${modeText}) ${modStr}`;
+      mainNumber.textContent = total;
+      individualEl.textContent = `Dados rolados: [ ${rolls.join(', ')} ]`;
+      let statusText = 'Resultado Manifestado';
+      let badgeClass = 'bg-blood-950 border-blood-700/50 text-parchment-200';
+
+      if (sides === 20 && chosenBase === 20) {
+        statusText = '⚡ ACERTO EXTREMO // SUCESSO CRÍTICO!';
+        badgeClass = 'bg-amber-950/90 border-amber-400 text-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.4)]';
+        showToast('20 NATURAL! O Outro Lado favorece o Miguel!', 'critical');
+      } else if (sides === 20 && chosenBase === 1) {
+        statusText = '💀 DESASTRE PARANORMAL // FALHA CRÍTICA!';
+        badgeClass = 'bg-red-950 border-red-500 text-red-400';
+        showToast('1 NATURAL! A Membrana se rompeu contra você...');
+      }
+
+      statusBadge.className = `inline-block px-3 py-1 rounded-full font-monoSecret text-xs uppercase tracking-widest border ${badgeClass}`;
+      statusBadge.textContent = statusText;
+      const now = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      rollHistory.unshift({
+        time: now,
+        formula: `${diceCount}d${sides} ${modStr}`,
+        rolls: rolls.join(', '),
+        total,
+        isCrit: sides === 20 && chosenBase === 20,
+        isFail: sides === 20 && chosenBase === 1
+      });
+
+      renderRollHistory();
+    }
+
+    function renderRollHistory() {
+      const list = document.getElementById('roll-history-list');
+      if (rollHistory.length === 0) {
+        list.innerHTML = `<div class="p-3 rounded-lg bg-blood-950/50 border border-blood-900/60 text-parchment-400 italic">Nenhuma rolagem registrada nesta sessão...</div>`;
+        return;
+      }
+
+      list.innerHTML = rollHistory.slice(0, 15).map(item => {
+        const highlight = item.isCrit
+          ? 'border-amber-500/70 bg-amber-950/25'
+          : item.isFail
+            ? 'border-red-600/70 bg-red-950/35'
+            : 'border-blood-900/70 bg-blood-950/50';
+
+        return `
+          <div class="p-3 rounded-lg border ${highlight} flex items-center justify-between gap-2">
+            <div>
+              <div class="text-parchment-200 font-bold">${item.formula} <span class="text-parchment-400 font-normal">[${item.rolls}]</span></div>
+              <div class="text-[10px] text-parchment-400">${item.time}</div>
+            </div>
+            <div class="font-cinzel text-xl font-black ${item.isCrit ? 'text-amber-400' : 'text-blood-400'}">
+              ${item.total}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearRollHistory() {
+      rollHistory.length = 0;
+      renderRollHistory();
+      showToast('Registros de rolagens apagados.');
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      initParticles();
+      animateParticles();
+      renderGallery();
+      selectElement('sangue');
+    });
+  </script>
+</body>
+</html>
